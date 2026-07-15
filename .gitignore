@@ -1,0 +1,12 @@
+.DS_Store
+.env
+.env.*
+private/
+recordings/
+*.mp3
+*.m4a
+*.mov
+*.mp4
+*.wav
+*.webm
+*.zip

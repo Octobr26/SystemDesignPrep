@@ -1,0 +1,57 @@
+#!/bin/sh
+
+set -eu
+
+usage() {
+  echo "usage: $0 <problem-slug> [attempt] [independent|guided|retry|mock]" >&2
+  exit 1
+}
+
+[ "$#" -ge 1 ] && [ "$#" -le 3 ] || usage
+
+problem=$1
+attempt=${2:-1}
+mode=${3:-independent}
+
+case "$problem" in
+  *[!a-z0-9-]*|'')
+    echo "problem-slug must contain only lowercase letters, numbers, and hyphens" >&2
+    exit 1
+    ;;
+esac
+
+case "$attempt" in
+  *[!0-9]*|'')
+    echo "attempt must be a positive integer" >&2
+    exit 1
+    ;;
+esac
+
+if [ "$attempt" -lt 1 ]; then
+  echo "attempt must be a positive integer" >&2
+  exit 1
+fi
+
+case "$mode" in
+  independent|guided|retry|mock) ;;
+  *) usage ;;
+esac
+
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+repo_dir=$(dirname "$script_dir")
+date_value=$(date +%F)
+destination="$repo_dir/sessions/$date_value-$problem-attempt-$attempt.md"
+
+if [ -e "$destination" ]; then
+  echo "session already exists: $destination" >&2
+  exit 1
+fi
+
+sed \
+  -e "s/{{PROBLEM}}/$problem/g" \
+  -e "s/{{ATTEMPT}}/$attempt/g" \
+  -e "s/{{DATE}}/$date_value/g" \
+  -e "s/{{MODE}}/$mode/g" \
+  "$repo_dir/templates/practice-session.md" > "$destination"
+
+echo "$destination"
