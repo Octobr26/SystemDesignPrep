@@ -3,7 +3,7 @@
 set -eu
 
 usage() {
-  echo "usage: $0 <problem-slug> [attempt] [independent|guided|retry|mock]" >&2
+  echo "usage: $0 <problem-slug> [attempt] [foundation|independent|guided|retry|mock]" >&2
   exit 1
 }
 
@@ -33,7 +33,7 @@ if [ "$attempt" -lt 1 ]; then
 fi
 
 case "$mode" in
-  independent|guided|retry|mock) ;;
+  foundation|independent|guided|retry|mock) ;;
   *) usage ;;
 esac
 

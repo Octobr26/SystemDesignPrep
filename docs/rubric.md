@@ -2,6 +2,8 @@
 
 Score each category from 0 to 3 after the timer ends.
 Use evidence from the diagram and recording, not how the attempt felt.
+This is a practice rubric created for consistent self-review.
+It is not a validated company hiring rubric and its score is not an offer probability.
 
 | Category | 0 | 1 | 2 | 3 |
 | --- | --- | --- | --- | --- |

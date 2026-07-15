@@ -2,17 +2,19 @@
 
 This is an intensive plan for roughly 20 hours per week.
 Run it for eight weeks before deciding that you need more content.
+Eight weeks and roughly 20 hours per week are workload choices for this goal, not research-proven optimal doses.
 
 ## Operating rules
 
-1. Produce before consuming.
-2. Speak during every timed attempt.
-3. Finish a simple end-to-end system before adding advanced components.
-4. Attach each major decision to a requirement, benefit, cost, and revisit condition.
-5. Study only gaps exposed by an attempt.
-6. Revisit problems after 1, 7, and 21 days.
-7. Complete at least one human mock each week beginning in week 2.
-8. Keep the repository small enough to review.
+1. Learn the basic framework and study a worked example when a pattern is genuinely new.
+2. Fade that guidance, then attempt comparable problems before opening their answers.
+3. Speak during every timed attempt.
+4. Finish a simple end-to-end system before adding advanced components.
+5. Attach each major decision to a requirement, benefit, cost, and revisit condition.
+6. Study only gaps exposed by an attempt once the foundation exists.
+7. Start retries after roughly 1, 7, and 21 days, then adapt the spacing from performance.
+8. Complete at least one human mock each week beginning in week 2.
+9. Keep the repository small enough to review.
 
 Do not compensate for a missed day by doubling the next day.
 Resume the schedule and preserve the recovery day.
@@ -20,6 +22,8 @@ Resume the schedule and preserve the recovery day.
 ## Two-day calibration before paying
 
 Use Hello Interview's free material and Bitly exercise first.
+If the vocabulary and framework are entirely new, study the public Bitly walkthrough before the first full attempt, explain each stage in your own words, and then reproduce it from a blank board.
+The goal is to fade guidance quickly, not to make a beginner guess without a useful mental model.
 
 ### Day 1: learn the procedure and attempt Bitly
 
@@ -136,7 +140,7 @@ More completed walkthroughs are not automatically more progress.
 
 ## Spaced retry schedule
 
-Every new problem gets four passes:
+Every new problem starts with four planned passes:
 
 | Pass | Timing | Rules |
 | --- | --- | --- |
@@ -147,6 +151,10 @@ Every new problem gets four passes:
 
 If a retry scores below the previous attempt, diagnose the exact failure and schedule another retry in 2-3 days.
 Do not reread the entire solution.
+
+The 1/7/21-day cadence is a simple starting heuristic.
+Research supports distributing practice over time, but it does not establish these exact intervals as optimal for system design interviews.
+Move a retry sooner when recall is failing and farther out when the design is fluent.
 
 ## Concept repair
 
@@ -198,6 +206,9 @@ Stop adding new concepts after the first week.
 Use the final week for mocks, targeted repair, and sleep.
 
 ## Graduation criteria
+
+The rubric and threshold below are internal consistency tools, not validated predictors of an offer.
+Use human interview feedback and real interview outcomes to recalibrate them.
 
 Finish the plan when all of these are true:
 

@@ -7,16 +7,16 @@ The goal is to design complete systems, explain decisions out loud, receive feed
 
 ## The training loop
 
-Every problem follows the same order:
+After learning the basic framework and seeing a worked example, every practice problem follows the same order:
 
 1. Attempt the design without hints.
 2. Explain it aloud while the timer is running.
 3. Review feedback and study only the gaps the attempt exposed.
 4. Redesign the weak sections immediately.
-5. Repeat the full problem after 1, 7, and 21 days.
+5. Use 1, 7, and 21 days as a starting retry schedule, then adapt it from recall.
 6. Practice with a human interviewer every week.
 
-Reference material stays closed until the independent attempt is finished.
+Reference material stays closed during an independent attempt, but beginners should not be forced into blind discovery before they have learned the basic framework.
 
 ## Start here
 
@@ -70,7 +70,8 @@ It should not contain a copied model answer or a transcript of a course.
 
 ## Readiness target
 
-You are interview-ready when, across three consecutive human or realistic mocks, you can:
+Use the following as an operational readiness target, not as a scientifically validated hiring predictor.
+Across three consecutive human or realistic mocks, aim to:
 
 - finish a complete design in 45 minutes;
 - score at least 14/18 with no rubric category below 2;
@@ -100,7 +101,7 @@ Write original notes in your own words and keep recordings, interview details, c
 ## Why this structure
 
 Hello Interview explicitly recommends attempting a problem before opening its answer and practicing aloud with a peer.
-Learning research also supports effortful retrieval over passive rereading.
-The short artifacts, delayed retries, and weekly mocks in this repo are designed around those behaviors, not around maximizing pages read.
+Learning research supports practice testing, distributed practice, feedback, and using worked examples with gradually reduced guidance for novices.
+The short artifacts, delayed retries, feedback, and progressively less guided mocks in this repo are designed around those behaviors, not around maximizing pages read.
 
-See [docs/resources.md](docs/resources.md) for the deliberately small source list.
+See [docs/evidence.md](docs/evidence.md) for the evidence audit and its limits, and [docs/resources.md](docs/resources.md) for the deliberately small source list.

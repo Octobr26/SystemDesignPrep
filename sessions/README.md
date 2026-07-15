@@ -3,6 +3,7 @@
 Create one Markdown file per timed attempt:
 
 ```sh
+./scripts/new-session bitly 1 foundation
 ./scripts/new-session bitly 1 independent
 ./scripts/new-session bitly 2 retry
 ./scripts/new-session ticketmaster 1 mock

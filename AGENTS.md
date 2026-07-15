@@ -3,6 +3,13 @@
 This repository exists to make Luis generate and explain system designs under interview conditions.
 Optimize for learning and retrieval, not for producing polished reference answers.
 
+## Choose the learning mode first
+
+- In `foundation` mode, teach the concise framework or walk through one worked example, prompt Luis to self-explain each decision, and then fade help on a comparable problem.
+- In `independent`, `retry`, or `mock` mode, apply the no-solution rules below.
+- In `guided` mode, give only the amount of structure Luis explicitly requested.
+- Do not mistake productive struggle for blind guessing when the required mental model has not been taught yet.
+
 ## Before an attempt is complete
 
 - Do not design the system for Luis.
