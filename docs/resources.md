@@ -22,6 +22,15 @@ Prices and product features can change, so use the official pages rather than co
 
 Practice in the tool your real interview will use once the recruiter confirms it.
 
+## Broad reference library
+
+- [System Design Primer](https://github.com/donnemartin/system-design-primer): a broad topic index, interview approach, diagrams, and worked solutions.
+
+Use it as a map and a post-attempt repair source rather than a linear reading assignment.
+Its worked solutions belong in `foundation` mode or after an independent attempt, never beside a blank-board attempt.
+
+See [the bounded reference library](../references/README.md) for exact entry points and deeper primary sources.
+
 ## Learning method
 
 - [Dunlosky et al., 2013](https://doi.org/10.1177/1529100612453266): broad review rating practice testing and distributed practice as high-utility techniques while rating self-explanation and interleaving more cautiously.

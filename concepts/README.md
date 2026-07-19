@@ -11,3 +11,8 @@ One note should answer one decision-sized question, such as:
 
 Copy [_template.md](_template.md) and keep the result concise.
 Do not build an encyclopedia before practicing.
+
+After explaining the concept with the note closed, record the result with `scripts/log-recall`.
+Run `scripts/today` to see which concepts are due.
+
+A concept is usable when you can explain its trigger, default, tradeoff, and failure mode from memory and apply it in two different systems.

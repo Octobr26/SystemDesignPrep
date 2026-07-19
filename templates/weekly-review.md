@@ -4,6 +4,9 @@
 
 - New independent problems completed:
 - Full retries completed:
+- Closed-source concept recalls completed:
+- Due recalls or retries missed:
+- Foundation topics transferred to an independent problem:
 - Human mocks completed:
 - Average rubric score:
 - Lowest rubric category:
@@ -12,6 +15,11 @@
 ## What improved in the recordings?
 
 -
+
+## What can I now produce without notes?
+
+- Decision or request path:
+- Evidence from two different problems:
 
 ## What still breaks under pressure?
 
@@ -38,3 +46,5 @@
 ## One thing to remove
 
 What reading, note-taking, or workflow step looked productive but did not improve performance?
+
+Did I open any reference without first writing the question it needed to answer?

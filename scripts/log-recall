@@ -1,0 +1,61 @@
+#!/bin/sh
+
+set -eu
+
+usage() {
+  echo "usage: $0 <concept-slug> <miss|hard|good|easy> [source-session]" >&2
+  exit 1
+}
+
+[ "$#" -ge 2 ] && [ "$#" -le 3 ] || usage
+
+concept=$1
+result=$2
+source_session=${3:-}
+
+case "$concept" in
+  *[!a-z0-9-]*|'')
+    echo "concept-slug must contain only lowercase letters, numbers, and hyphens" >&2
+    exit 1
+    ;;
+esac
+
+case "$source_session" in
+  *[!A-Za-z0-9._/-]*)
+    echo "source-session may contain only letters, numbers, periods, underscores, slashes, and hyphens" >&2
+    exit 1
+    ;;
+esac
+
+case "$result" in
+  miss) days=1 ;;
+  hard) days=3 ;;
+  good) days=7 ;;
+  easy) days=14 ;;
+  *) usage ;;
+esac
+
+today=$(date +%F)
+
+if next_recall=$(date -v+"${days}"d +%F 2>/dev/null); then
+  :
+elif next_recall=$(date -d "+${days} days" +%F 2>/dev/null); then
+  :
+else
+  echo "could not calculate the next recall date with this system's date command" >&2
+  exit 1
+fi
+
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+repo_dir=$(dirname "$script_dir")
+log_file="$repo_dir/progress/recall-log.csv"
+
+if [ ! -f "$log_file" ]; then
+  echo "missing recall log: $log_file" >&2
+  exit 1
+fi
+
+printf '%s,%s,%s,%s,%s\n' \
+  "$today" "$concept" "$result" "$next_recall" "$source_session" >> "$log_file"
+
+echo "$concept: $result; recall again on $next_recall"

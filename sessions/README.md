@@ -1,11 +1,11 @@
 # Sessions
 
-Create one Markdown file per timed attempt:
+Create one Markdown file per foundation, guided, timed, retry, or mock session:
 
 ```sh
 ./scripts/new-session bitly 1 foundation
-./scripts/new-session bitly 1 independent
-./scripts/new-session bitly 2 retry
+./scripts/new-session bitly 2 independent
+./scripts/new-session bitly 3 retry
 ./scripts/new-session ticketmaster 1 mock
 ```
 

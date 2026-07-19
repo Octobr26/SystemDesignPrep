@@ -7,36 +7,67 @@ The goal is to design complete systems, explain decisions out loud, receive feed
 
 ## The training loop
 
-After learning the basic framework and seeing a worked example, every practice problem follows the same order:
+The repository separates learning a new mental model from testing an existing one.
+Choose the mode from what you can currently do:
 
-1. Attempt the design without hints.
-2. Explain it aloud while the timer is running.
-3. Review feedback and study only the gaps the attempt exposed.
-4. Redesign the weak sections immediately.
-5. Use 1, 7, and 21 days as a starting retry schedule, then adapt it from recall.
-6. Practice with a human interviewer every week.
+| If you can... | Use |
+| --- | --- |
+| Not yet explain the concept or recognize its trigger | `foundation` |
+| Recognize it but still need small prompts to apply it | `guided` |
+| Begin and make decisions without notes | `independent` |
+| Rebuild a previously attempted problem | `retry` |
+| Practice under realistic interviewer control | `mock` |
 
-Reference material stays closed during an independent attempt, but beginners should not be forced into blind discovery before they have learned the basic framework.
+Every mode ends in the same evidence loop:
+
+1. recall with the source closed;
+2. apply the idea to a concrete design;
+3. obtain feedback from the artifact and explanation;
+4. repair the weak section;
+5. schedule the next recall or retry.
+
+See [the active learning protocol](docs/learning-loop.md) for the exact foundation and independent workflows.
 
 ## Start here
 
-Read [STUDY_PLAN.md](STUDY_PLAN.md), then complete the two-day Hello Interview calibration before buying anything.
+Read [the active learning protocol](docs/learning-loop.md) and [STUDY_PLAN.md](STUDY_PLAN.md), then complete the two-day calibration before buying anything.
 
-Create the first practice file:
+Ask the repo what is due:
 
 ```sh
-./scripts/new-session bitly 1 independent
+./scripts/today
 ```
 
-Use a blank whiteboard or [Excalidraw](https://excalidraw.com/), start a 45-minute timer, and record your explanation locally.
+With no scored attempts, begin by learning the delivery framework through one worked example:
+
+```sh
+./scripts/new-session bitly 1 foundation
+```
+
+The foundation template requires prediction, a time-boxed worked example, closed-source reconstruction, and a comparable transfer attempt.
+After that foundation exists, use a blank whiteboard or [Excalidraw](https://excalidraw.com/), start a 45-minute timer, and record independent explanations locally.
 Recordings and private notes are ignored by Git.
 
-After the timer:
+After each session:
 
-- review the attempt with the [rubric](docs/rubric.md);
-- add one row to [progress/scorecard.csv](progress/scorecard.csv);
+- add one row to [progress/scorecard.csv](progress/scorecard.csv), leaving rubric fields blank for foundation and guided work;
+- score timed independent, retry, and mock attempts with the [rubric](docs/rubric.md);
+- create at most one compact concept note when a decision gap appears;
+- log closed-source concept recall with `scripts/log-recall`;
 - schedule the retry before ending the session;
 - keep no more than five takeaways.
+
+## Daily routing
+
+`scripts/today` reads actual practice evidence and prints:
+
+1. concepts due for recall;
+2. problems due for a blank-board retry;
+3. the weakest rubric category across the five most recent scored attempts;
+4. the next unseen prompt in the catalog.
+
+Complete due recall and retries before adding a new prompt.
+This makes the schedule respond to forgetting and performance instead of rewarding pages read.
 
 ## Weekly rhythm
 
@@ -59,7 +90,9 @@ See [STUDY_PLAN.md](STUDY_PLAN.md) for the exact blocks and eight-week curriculu
 ```text
 concepts/     Small notes created only after a practice gap appears
 docs/         Framework, rubric, mock guide, and bounded resources
-progress/     Scores and weekly reviews
+progress/     Scores, recall history, and weekly reviews
+prompts/      Solution-free prompt catalog and retry variations
+references/   Bounded entry points opened only for a written gap
 sessions/     One compact file per attempt
 templates/    Practice and review templates
 scripts/      Small workflow helpers
@@ -67,6 +100,9 @@ scripts/      Small workflow helpers
 
 A session should contain your own requirements, decisions, diagram link or export, feedback, and retry plan.
 It should not contain a copied model answer or a transcript of a course.
+
+Use the [decision map](docs/topic-map.md) to check breadth and the [prompt catalog](prompts/README.md) to practice transfer.
+Neither is a completion checklist.
 
 ## Readiness target
 
@@ -90,6 +126,15 @@ The habit being trained is independent generation under pressure.
 
 Complete the free calibration in [STUDY_PLAN.md](STUDY_PLAN.md) before deciding whether Premium is useful for you.
 Check the [official pricing page](https://www.hellointerview.com/premium) when you are ready because offers and prices can change.
+
+## System Design Primer
+
+The [System Design Primer](https://github.com/donnemartin/system-design-primer) provides broad topic coverage, diagrams, an interview approach, and worked examples.
+This repo uses it as a map and targeted repair library rather than copying its encyclopedia structure.
+
+Open a worked solution only in `foundation` mode or after completing an independent attempt.
+Then close it and redesign from memory with a changed requirement.
+See [references/README.md](references/README.md) for bounded entry points.
 
 ## Content and privacy
 

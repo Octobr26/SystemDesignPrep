@@ -1,0 +1,33 @@
+slug,title,level,primary_pattern,secondary_pattern,foundation_topic,challenge
+bitly,Design a URL shortener,foundation,request-paths,identifiers,requirements,Support custom aliases with strict uniqueness
+pastebin,Design a paste service,core,request-paths,expiration,data-modeling,Add private pastes with revocable access
+dropbox,Design cloud file storage,core,blob-storage,synchronization,blob-metadata-separation,Support offline edits from multiple devices
+yelp,Design nearby place search,core,geospatial-search,caching,indexes,Make newly opened businesses searchable within one minute
+rate-limiter,Design a distributed rate limiter,core,traffic-control,consistency,counters,Apply different quotas across users and API methods
+distributed-cache,Design a distributed cache,core,caching,partitioning,cache-policy,Handle one key receiving a large fraction of traffic
+notification-service,Design a notification service,core,asynchronous-delivery,idempotency,queues,Honor per-channel preferences and quiet hours
+instagram-feed,Design a photo feed,core,fan-out,media-delivery,feed-generation,Support celebrities with extremely large follower counts
+news-feed,Design a social news feed,core,fan-out,ranking,feed-generation,Add a freshness guarantee for breaking news
+chat,Design a messaging service,core,realtime-delivery,ordering,long-lived-connections,Support multi-device delivery and offline recipients
+collaborative-editor,Design collaborative document editing,core,concurrency,realtime-delivery,ordering,Allow offline edits that later reconnect
+ticketing,Design a ticket marketplace,core,contention,reservations,consistency,Open one high-demand event to millions of buyers at once
+online-auction,Design an online auction,core,ordering,contention,consistency,Extend closing time when bids arrive near the deadline
+payment-system,Design a payment system,core,idempotency,ledgering,delivery-semantics,Handle an unknown result from an external processor
+job-scheduler,Design a distributed job scheduler,core,scheduling,retries,leases,Run jobs exactly once from the user's perspective
+metrics-monitoring,Design a metrics monitoring system,core,stream-aggregation,observability,partitioning,Support alerts over one-minute and thirty-day windows
+web-crawler,Design a web crawler,core,work-distribution,deduplication,scheduling,Respect per-domain limits while recrawling important pages
+top-k-videos,Design trending top K videos,core,stream-aggregation,windowing,approximation,Produce regional rankings over several time windows
+video-streaming,Design a video streaming platform,transfer,media-delivery,transcoding,cdn,Reduce startup latency for a global live event
+search-autocomplete,Design search autocomplete,transfer,indexing,ranking,prefix-search,Reflect breaking queries without destabilizing results
+ad-click-aggregator,Design an ad click aggregator,transfer,stream-processing,deduplication,delivery-semantics,Publish billing totals with bounded correction delay
+ride-hailing,Design a ride-hailing service,transfer,geospatial-matching,contention,realtime-location,Prevent two drivers from accepting the same ride
+food-delivery,Design a food delivery service,transfer,workflow-state,realtime-tracking,state-machines,Recover when a restaurant accepts after a courier cancels
+price-tracker,Design a price tracking service,transfer,scheduling,change-detection,cache-policy,Monitor popular items more often without starving the long tail
+email-service,Design an email delivery service,transfer,asynchronous-delivery,reputation,queues,Support scheduled sends and provider throttling
+leaderboard,Design a game leaderboard,transfer,ranking,partitioning,sorted-data,Show global and friend rankings in real time
+logging-pipeline,Design a centralized logging pipeline,transfer,backpressure,retention,streams,Survive a traffic spike without blocking production services
+api-gateway,Design a multi-tenant API gateway,transfer,traffic-control,routing,rate-limiting,Roll out a routing policy to one percent of tenants
+feature-flags,Design a feature flag service,transfer,configuration-delivery,multi-region,consistency,Provide emergency global disable within seconds
+social-graph,Design a large social graph,transfer,graph-modeling,privacy,data-modeling,Support privacy changes that revoke existing visibility
+live-comments,Design live comments for a major event,transfer,realtime-delivery,moderation,long-lived-connections,Enforce moderation while preserving low latency
+chatgpt,Design an AI chat product,mock,long-running-work,streaming,capacity,Cancel generation and retry safely after a partial response

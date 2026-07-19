@@ -24,10 +24,29 @@ What changed requirement would alter the decision?
 
 Write this only after saying it aloud without notes.
 
+## Retrieval prompts
+
+Write no more than three questions that force a decision rather than a definition.
+
+1.
+2.
+3.
+
 ## Applied example
 
-Link to the session where you used the concept.
+Link two different sessions where you used the concept.
+
+1.
+2.
 
 ## Source
 
 Link only the material needed to repair the gap.
+
+## Recall log
+
+After each closed-source explanation, run:
+
+```sh
+./scripts/log-recall [concept-slug] [miss|hard|good|easy] [source-session]
+```

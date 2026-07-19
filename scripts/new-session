@@ -42,6 +42,12 @@ repo_dir=$(dirname "$script_dir")
 date_value=$(date +%F)
 destination="$repo_dir/sessions/$date_value-$problem-attempt-$attempt.md"
 
+if [ "$mode" = "foundation" ]; then
+  template="$repo_dir/templates/foundation-session.md"
+else
+  template="$repo_dir/templates/practice-session.md"
+fi
+
 if [ -e "$destination" ]; then
   echo "session already exists: $destination" >&2
   exit 1
@@ -52,6 +58,6 @@ sed \
   -e "s/{{ATTEMPT}}/$attempt/g" \
   -e "s/{{DATE}}/$date_value/g" \
   -e "s/{{MODE}}/$mode/g" \
-  "$repo_dir/templates/practice-session.md" > "$destination"
+  "$template" > "$destination"
 
 echo "$destination"
