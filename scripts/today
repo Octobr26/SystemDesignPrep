@@ -1,0 +1,166 @@
+#!/bin/sh
+
+set -eu
+
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+repo_dir=$(dirname "$script_dir")
+scorecard="$repo_dir/progress/scorecard.csv"
+recall_log="$repo_dir/progress/recall-log.csv"
+catalog="$repo_dir/prompts/catalog.csv"
+today=$(date +%F)
+
+for required_file in "$scorecard" "$recall_log" "$catalog"; do
+  if [ ! -f "$required_file" ]; then
+    echo "missing required file: $required_file" >&2
+    exit 1
+  fi
+done
+
+recorded_sessions=$(awk -F, 'NR > 1 && $2 != "" { count++ } END { print count + 0 }' "$scorecard")
+
+echo "System Design work for $today"
+echo
+
+echo "1. Due concept recall"
+due_recall=$(awk -F, -v today="$today" '
+  NR > 1 && $2 != "" {
+    result[$2] = $3
+    due[$2] = $4
+    source[$2] = $5
+  }
+  END {
+    for (concept in due) {
+      if (due[concept] != "" && due[concept] <= today) {
+        printf "- %s (last: %s; due: %s", concept, result[concept], due[concept]
+        if (source[concept] != "") printf "; source: %s", source[concept]
+        print ")"
+      }
+    }
+  }
+' "$recall_log")
+
+if [ -n "$due_recall" ]; then
+  echo "$due_recall"
+else
+  echo "- None due. Rebuild the interview track from memory for five minutes."
+fi
+echo
+
+echo "2. Due problem retry"
+due_retry=$(awk -F, -v today="$today" '
+  NR > 1 && $2 != "" {
+    attempt[$2] = $3
+    mode[$2] = $4
+    due[$2] = $16
+  }
+  END {
+    for (problem in due) {
+      if (due[problem] != "" && due[problem] <= today) {
+        next_attempt = attempt[problem] + 1
+        next_mode = "retry"
+        if (mode[problem] == "foundation" || mode[problem] == "guided") {
+          next_mode = "independent"
+        }
+        printf "- %s attempt %d (due: %s)\n", problem, next_attempt, due[problem]
+        printf "  ./scripts/new-session %s %d %s\n", problem, next_attempt, next_mode
+      }
+    }
+  }
+' "$scorecard")
+
+if [ -n "$due_retry" ]; then
+  echo "$due_retry"
+else
+  echo "- None due."
+fi
+echo
+
+echo "3. Current feedback signal"
+weak_signal=$(awk -F, '
+  $4 != "foundation" && $4 != "guided" &&
+  $7 ~ /^[0-3]$/ && $8 ~ /^[0-3]$/ && $9 ~ /^[0-3]$/ &&
+  $10 ~ /^[0-3]$/ && $11 ~ /^[0-3]$/ && $12 ~ /^[0-3]$/ {
+    count++
+    scores[count, 1] = $7
+    scores[count, 2] = $8
+    scores[count, 3] = $9
+    scores[count, 4] = $10
+    scores[count, 5] = $11
+    scores[count, 6] = $12
+  }
+  END {
+    if (count == 0) exit
+    names[1] = "requirements"
+    names[2] = "end_to_end"
+    names[3] = "tradeoffs"
+    names[4] = "reliability"
+    names[5] = "communication"
+    names[6] = "time_management"
+    start = count - 4
+    if (start < 1) start = 1
+    recent_count = count - start + 1
+    for (row = start; row <= count; row++) {
+      for (i = 1; i <= 6; i++) sums[i] += scores[row, i]
+    }
+    weakest = 1
+    for (i = 2; i <= 6; i++) {
+      if (sums[i] < sums[weakest]) weakest = i
+    }
+    suffix = "s"
+    if (recent_count == 1) suffix = ""
+    printf "%s (%.1f average over %d recent attempt%s)",
+      names[weakest], sums[weakest] / recent_count, recent_count, suffix
+  }
+' "$scorecard")
+
+if [ -n "$weak_signal" ]; then
+  echo "- Weakest rubric category: $weak_signal"
+elif [ "$recorded_sessions" -gt 0 ]; then
+  echo "- No scored readiness attempts yet. Score the next independent attempt as the first baseline."
+else
+  echo "- No scored attempts yet. Begin in foundation mode."
+fi
+echo
+
+echo "4. Next unseen prompt"
+suggestion=$(awk -F, '
+  NR == FNR {
+    if (FNR > 1 && $2 != "") seen[$2] = 1
+    next
+  }
+  FNR > 1 && !seen[$1] {
+    print $1 "|" $2 "|" $3 "|" $4 "|" $6 "|" $7
+    exit
+  }
+' "$scorecard" "$catalog")
+
+if [ -n "$suggestion" ]; then
+  old_ifs=$IFS
+  IFS='|'
+  set -- $suggestion
+  IFS=$old_ifs
+  slug=$1
+  title=$2
+  level=$3
+  pattern=$4
+  foundation_topic=$5
+  challenge=$6
+  case "$level" in
+    foundation) mode=foundation ;;
+    mock) mode=mock ;;
+    *) mode=independent ;;
+  esac
+  echo "- $title"
+  echo "  Level: $level; primary pattern: $pattern"
+  echo "  Foundation check: can you explain $foundation_topic and recognize when it matters?"
+  echo "  Retry challenge: $challenge"
+  echo "  ./scripts/new-session $slug 1 $mode"
+  if [ "$mode" = "independent" ] || [ "$mode" = "mock" ]; then
+    echo "  Use foundation instead if the foundation check fails."
+  fi
+else
+  echo "- Every catalog prompt has an attempt. Choose the weakest pattern or a due retry."
+fi
+echo
+
+echo "Priority: complete due recall and retries before adding a new prompt."

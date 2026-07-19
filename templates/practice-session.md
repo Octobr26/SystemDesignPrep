@@ -3,13 +3,20 @@
 - Date: {{DATE}}
 - Mode: {{MODE}}
 - Time limit: 45 minutes
-- Hints used before timer ended: 0
+- Highest hint level used before timer ended:
 - Whiteboard:
 - Recording: local only
+
+## Cold retrieval — before opening the prompt
+
+- Rebuild the interview stages from memory.
+- Explain one due concept without notes.
+- Name the failure from the last attempt that must not repeat.
 
 ## Before the timer
 
 - Prompt source:
+- References closed: yes / no
 - What I believe is in scope:
 - One thing I want to improve from the last attempt:
 
@@ -130,3 +137,15 @@ Which 10-15 minutes will I redo now?
 - Day 1:
 - Day 7:
 - Day 21:
+
+## Concept recall to schedule
+
+Create or update at most one concept note when the attempt exposed a decision gap.
+
+- Concept slug:
+- Recall prompt:
+- Initial result (`miss`, `hard`, `good`, or `easy`):
+- `./scripts/log-recall <concept-slug> <result> <this-session>`
+
+Before stopping, add the session to `progress/scorecard.csv` and set `next_retry` to the next actual date.
+Fill rubric fields for `independent`, `retry`, and `mock` modes; leave them blank for `guided` mode.
